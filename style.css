@@ -1,0 +1,1122 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Nunito+Sans:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #F6F2EA;
+    color: #554A3F;
+    font-family: 'Nunito Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.welcome {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 24px;
+    text-align: center;
+}
+
+.welcome main {
+    max-width: 480px;
+}
+
+h1, h2 {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.3;
+    margin-bottom: 22px;
+}
+
+.welcome p {
+    color: #897C6F;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+button {
+    background: #776653;
+    color: #FDFBF7;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 30px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5D4D3D;
+}
+
+/* Letter section */
+
+.letter-section {
+    min-height: 100vh;
+    padding: 100px 24px 170px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
+}
+
+.letter-text {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    line-height: 2;
+    color: #716457;
+}
+
+/* Long, soft transition from cream into ocean blue */
+.letter-section::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 380px;
+    background: linear-gradient(
+        to bottom,
+        rgba(214, 234, 239, 0) 0%,
+        rgba(214, 234, 239, 0.12) 25%,
+        rgba(196, 225, 234, 0.45) 55%,
+        rgba(184, 220, 232, 0.85) 80%,
+        #b8dce8 100%
+    );
+    pointer-events: none;
+}
+
+.letter-container {
+    max-width: 620px;
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+}
+
+
+.letter-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9A8977;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 25px 0;
+}
+
+.letter-content p {
+    font-size: 15px;
+    line-height: 2;
+    color: #716457;
+    margin-bottom: 24px;
+}
+
+/* Hanging vine growing downward beside the letter */
+.plant {
+    width: 85px;
+    flex: 0 0 85px;
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+    margin-top: 80px;
+    position: relative;
+}
+
+.plant svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.plant-stem {
+    fill: none;
+    stroke: #647D58;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.plant-flower {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.petal {
+    fill: #DDA6A0;
+    stroke: #C98F89;
+    stroke-width: 0.35;
+}
+
+.flower-center {
+    fill: #E8C77D;
+}
+
+
+@keyframes vine-grow {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Leaves appear along the vine */
+.plant-leaf {
+    fill: #91A582;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: leaf-appear 0.8s ease forwards;
+}
+
+.plant-leaf:nth-child(2) { animation-delay: 1s; }
+.plant-leaf:nth-child(3) { animation-delay: 2.5s; }
+.plant-leaf:nth-child(4) { animation-delay: 4s; }
+.plant-leaf:nth-child(5) { animation-delay: 5.5s; }
+.plant-leaf:nth-child(6) { animation-delay: 7s; }
+.plant-leaf:nth-child(7) { animation-delay: 8s; }
+
+@keyframes leaf-appear {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Ocean transition and pixel-inspired environment */
+
+
+
+.ocean-section {
+    width: 100%;
+    min-height: 125vh;
+    position: relative;
+    overflow: hidden;
+    background: #b8dce8;
+}
+
+/* Longer, softer transition from the letter */
+.ocean-horizon {
+    display: none;
+}
+
+.ocean-scene {
+    width: 100%;
+    min-height: 125vh;
+    position: relative;
+    overflow: hidden;
+    background:
+    radial-gradient(
+        ellipse at 50% 32%,
+        rgba(215, 244, 246, 0.35),
+        transparent 38%
+    ),
+    linear-gradient(
+        to bottom,
+        #b8dce8 0%,
+        #b8dce8 8%,
+        #acd8e5 18%,
+        #9bcfe0 30%,
+        #8fc7dc 42%,
+        #65b1d0 58%,
+        #3d8fb9 78%,
+        #276b98 100%
+    );
+    image-rendering: pixelated;
+}
+
+
+.water-glow {
+    position: absolute;
+    top: 0;
+    left: 16%;
+    width: 68%;
+    height: 65%;
+    opacity: 0.28;
+    background: linear-gradient(120deg, transparent 25%, #e4f7f5 48%, transparent 70%);
+    clip-path: polygon(30% 0, 60% 0, 100% 100%, 72% 100%);
+    pointer-events: none;
+}
+
+.ocean-hint {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 35px 24px 55px;
+    margin: 0;
+    text-align: center;
+    color: #496f85;
+    background: #b8dce8;
+    text-shadow: 0 2px 8px rgba(28, 83, 111, 0.12);
+}
+
+.ocean-kicker {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    opacity: 0.82;
+}
+
+.ocean-hint p {
+    font-family: 'Lora', serif;
+    font-size: clamp(18px, 4vw, 23px);
+    line-height: 1.55;
+}
+
+.scroll-mark {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 30px;
+    animation: float-down 1.8s ease-in-out infinite;
+}
+
+@keyframes float-down {
+    0%, 100% { transform: translateY(0); opacity: 0.65; }
+    50% { transform: translateY(7px); opacity: 1; }
+}
+
+/* Pixel-style bubbles */
+.bubble {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: rgba(226, 249, 249, 0.7);
+    box-shadow: 5px -5px 0 rgba(226, 249, 249, 0.35);
+    animation: bubble-drift 5s ease-in-out infinite;
+}
+
+.bubble-one { top: 18%; left: 18%; }
+.bubble-two { top: 28%; left: 78%; animation-delay: -1.5s; transform: scale(0.7); }
+.bubble-three { top: 54%; left: 12%; animation-delay: -3s; transform: scale(0.6); }
+.bubble-four { top: 62%; right: 17%; animation-delay: -2s; transform: scale(0.8); }
+.bubble-five { top: 12%; right: 30%; animation-delay: -4s; transform: scale(0.55); }
+
+@keyframes bubble-drift {
+    0%, 100% { translate: 0 0; opacity: 0.45; }
+    50% { translate: 5px -13px; opacity: 0.9; }
+}
+
+/* Sandy floor */
+.ocean-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 19%;
+    background:
+        linear-gradient(90deg, transparent 0 8%, rgba(222, 194, 142, 0.45) 8% 9%, transparent 9% 100%),
+        repeating-linear-gradient(90deg, #d7bd8d 0 18px, #d2b583 18px 36px);
+    border-top: 8px solid #e3cb9d;
+    box-shadow: 0 -8px 0 rgba(222, 199, 155, 0.35);
+}
+
+.sand-pixel {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #f1dfb9;
+    box-shadow: 7px 0 #c6a875;
+}
+
+.sand-one { top: 30%; left: 16%; }
+.sand-two { top: 55%; left: 42%; transform: scale(0.7); }
+.sand-three { top: 24%; right: 22%; }
+.sand-four { top: 65%; right: 38%; transform: scale(0.65); }
+.sand-five { top: 42%; right: 9%; transform: scale(0.8); }
+
+/* Blocky sea plants and coral along the edges */
+.seaweed {
+    position: absolute;
+    z-index: 1;
+    bottom: 17%;
+    width: 70px;
+    height: 115px;
+}
+
+.seaweed i {
+    position: absolute;
+    bottom: 0;
+    display: block;
+    width: 12px;
+    background: #397e70;
+    box-shadow: 5px 0 #4c9880;
+    transform-origin: bottom;
+    animation: seaweed-sway 3.5s ease-in-out infinite;
+}
+
+.seaweed i:nth-child(1) { left: 10px; height: 82px; }
+.seaweed i:nth-child(2) { left: 30px; height: 110px; animation-delay: -1s; }
+.seaweed i:nth-child(3) { left: 49px; height: 68px; animation-delay: -2s; }
+
+@keyframes seaweed-sway {
+    0%, 100% { transform: skewX(0deg); }
+    50% { transform: skewX(-7deg); }
+}
+
+.seaweed-left { left: 4%; }
+.seaweed-right { right: 5%; transform: scale(0.82); }
+
+.coral {
+    position: absolute;
+    z-index: 1;
+    bottom: 17%;
+    width: 66px;
+    height: 68px;
+}
+
+.coral::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 23px;
+    width: 18px;
+    height: 42px;
+    background: #d98978;
+    box-shadow: 5px 0 #e7a08a;
+}
+
+.coral i {
+    position: absolute;
+    bottom: 27px;
+    width: 14px;
+    height: 30px;
+    background: #d98978;
+    box-shadow: 5px 0 #e7a08a;
+}
+
+.coral i:nth-child(1) { left: 7px; height: 25px; }
+.coral i:nth-child(2) { left: 25px; height: 42px; bottom: 40px; }
+.coral i:nth-child(3) { right: 4px; height: 23px; }
+
+.coral-left { left: 13%; transform: scale(0.78); }
+.coral-right { right: 14%; transform: scale(0.9); }
+
+.rock {
+    position: absolute;
+    z-index: 1;
+    bottom: 17%;
+    width: 62px;
+    height: 34px;
+    background: #6c8790;
+    box-shadow: 8px -8px 0 #829da2, 16px 0 0 #5e7984;
+}
+
+.rock-left { left: 27%; transform: scale(0.8); }
+.rock-right { right: 29%; transform: scale(1.05); }
+
+/* Keep the scene comfortable on narrow screens */
+@media (max-width: 600px) {
+    .letter-section {
+        padding: 76px 22px 150px;
+    }
+
+    .letter-container {
+        gap: 12px;
+    }
+
+     .plant {
+        width: 65px;
+        flex: 0 0 65px;
+        align-self: stretch;
+        height: auto;
+        min-height: 0;
+        margin-top: 92px;
+    }
+
+    .ocean-hint {
+        top: 34%;
+    }
+
+    .seaweed-left { left: -5px; }
+    .seaweed-right { right: -10px; }
+    .coral-left { left: 8%; }
+    .coral-right { right: 8%; }
+    .rock-left { left: 24%; }
+    .rock-right { right: 24%; }
+}
+
+/* Swimming fish */
+
+
+.fish-school {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ocean-fish {
+    position: absolute;
+    display: block;
+    width: max-content;
+    font-family: monospace;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: -4px;
+    white-space: nowrap;
+    text-shadow: 2px 3px rgba(25, 70, 95, 0.25);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* Fish positions, colors, and movement */
+
+.fish-one {
+    top: 22%;
+    color: #FFD18B;
+    animation: swim-right 24s linear infinite;
+}
+
+.fish-two {
+    top: 39%;
+    color: #FFAAA5;
+    font-size: 32px;
+    animation: swim-left 30s linear infinite;
+    animation-delay: -12s;
+}
+
+.fish-three {
+    top: 53%;
+    color: #B9E6C9;
+    font-size: 26px;
+    animation: swim-right 34s linear infinite;
+    animation-delay: -20s;
+}
+
+.fish-four {
+    top: 67%;
+    color: #D7C4FF;
+    font-size: 29px;
+    animation: swim-left 27s linear infinite;
+    animation-delay: -8s;
+}
+
+.fish-five {
+    top: 31%;
+    color: #FFF0A8;
+    font-size: 25px;
+    animation: swim-right 38s linear infinite;
+    animation-delay: -25s;
+}
+
+/* Flip only fish swimming left */
+.fish-two .fish-flip,
+.fish-four .fish-flip {
+    transform: scaleX(-1);
+}
+
+/* Fish pulse */
+.fish-flip {
+    display: inline-block;
+    animation: fish-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes fish-pulse {
+    0%, 100% {
+        scale: 1;
+    }
+    50% {
+        scale: 1.12;
+    }
+}
+
+/* Swimming directions */
+@keyframes swim-right {
+    from {
+        left: -120px;
+    }
+    to {
+        left: calc(100% + 120px);
+    }
+}
+
+@keyframes swim-left {
+    from {
+        left: calc(100% + 120px);
+    }
+    to {
+        left: -120px;
+    }
+}
+
+/* Keep the existing fish movement */
+.ocean-fish {
+    pointer-events: auto;
+    cursor: pointer;
+    transform: scale(1);
+    transform-origin: center;
+    transition: transform 0.45s cubic-bezier(.2, 1.5, .5, 1);
+}
+
+/* Bring the selected fish closer */
+.ocean-fish.is-selected {
+    z-index: 12;
+    animation-play-state: paused;
+    transform: scale(2.2);
+    filter: drop-shadow(0 5px 8px rgba(15, 55, 80, 0.35));
+}
+
+.ocean-fish:focus-visible {
+    outline: 2px dashed #fff4ce;
+    outline-offset: 8px;
+    border-radius: 5px;
+}
+
+/* Dialogue box */
+.fish-dialogue[hidden] {
+    display: none;
+}
+
+.fish-dialogue {
+    position: absolute;
+    z-index: 20;
+    bottom: 22%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(88%, 420px);
+    pointer-events: auto;
+    animation: dialogue-appear 0.35s ease-out;
+}
+
+.dialogue-box {
+    padding: 22px;
+    background: #f7f0dc;
+    border: 4px solid #496f85;
+    outline: 3px solid rgba(239, 248, 244, 0.85);
+    box-shadow: 6px 7px 0 rgba(25, 66, 91, 0.35);
+    color: #52616a;
+}
+
+.dialogue-label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8b9a91;
+}
+
+.dialogue-box h3 {
+    margin-bottom: 10px;
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.dialogue-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.dialogue-box button {
+    padding: 10px 17px;
+    border-radius: 4px;
+    background: #668a91;
+    color: #fff;
+    font-size: 12px;
+}
+
+.dialogue-box button:hover {
+    background: #496f85;
+}
+
+@keyframes dialogue-appear {
+    from {
+        opacity: 0;
+        translate: 0 15px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Pixel bubble burst */
+.fish-burst {
+    position: absolute;
+    z-index: 13;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.burst-pixel {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #e4f7f5;
+    box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.4);
+    animation: pixel-pop 0.65s ease-out forwards;
+}
+
+@keyframes pixel-pop {
+    from {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(var(--burst-x), var(--burst-y)) scale(0);
+    }
+}
+
+/* phone dialogue */
+@media (max-width: 600px) {
+    .fish-dialogue {
+        bottom: 21%;
+        width: 90%;
+    }
+
+    .dialogue-box {
+        padding: 17px;
+    }
+
+    .dialogue-box h3 {
+        font-size: 18px;
+    }
+
+    .dialogue-box p {
+        font-size: 13px;
+    }
+
+    .ocean-fish.is-selected {
+        transform: scale(1.8);
+    }
+}
+
+.ocean-intro[hidden] {
+    display: none;
+}
+
+.ocean-intro {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+    background: rgba(24, 65, 88, 0.28);
+    backdrop-filter: blur(3px);
+
+    animation: intro-fade 0.6s ease;
+}
+
+.intro-card {
+    width: min(100%, 390px);
+    padding: 30px 25px;
+
+    text-align: center;
+
+    background: #f7f2e6;
+    border: 3px solid #d7e8df;
+    outline: 2px solid rgba(255, 255, 255, 0.65);
+
+    box-shadow: 7px 8px 0 rgba(25, 66, 91, 0.25);
+
+    animation: intro-rise 0.6s cubic-bezier(.2, 1.2, .4, 1);
+}
+
+.intro-kicker {
+    display: block;
+    margin-bottom: 17px;
+
+    color: #8ba49b;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.intro-card h2 {
+    margin: 0 0 15px;
+
+    color: #536e72;
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+.intro-card p {
+    margin-bottom: 23px;
+
+    color: #78877f;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.intro-card button {
+    padding: 12px 25px;
+    border-radius: 4px;
+
+    background: #668a91;
+    color: #fff;
+
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+.intro-card button:hover {
+    background: #496f85;
+}
+
+@keyframes intro-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes intro-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .intro-card {
+        padding: 25px 20px;
+    }
+
+    .intro-card h2 {
+        font-size: 21px;
+    }
+
+    .intro-card p {
+        font-size: 13px;
+    }
+}
+
+.letter-content {
+    overflow: visible;
+}
+
+.letter-text {
+    overflow: visible;
+    max-height: none;
+}
+
+/* Date note popup: no internal scrollbar */
+.date-note-popup {
+    overflow: hidden;
+}
+
+.date-note-card {
+    max-height: 86vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.date-note-card::-webkit-scrollbar {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .date-note-card {
+        max-height: 88vh;
+        overflow-y: auto;
+    }
+}
+
+.ocean-section {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    border-radius: 0;
+}
+
+.ocean-scene {
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+}
+
+.plant-bud {
+    fill: #e9a5bd !important;
+    stroke: #d989a8;
+    stroke-width: 0.8;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+
+/* Pixel-art treasure chest */
+.treasure-area {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: calc(19% + 5px);
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+}
+
+.treasure-chest {
+    position: relative;
+    display: block;
+    width: 88px;
+    height: 67px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    filter: drop-shadow(5px 5px 0 rgba(35, 67, 75, 0.2));
+    transition: transform 0.2s ease;
+}
+
+.treasure-chest:hover {
+    background: transparent;
+    transform: translateY(-3px);
+}
+
+/* Lid */
+.chest-lid {
+    position: absolute;
+    left: 8px;
+    top: 5px;
+    width: 72px;
+    height: 22px;
+    background: #806b52;
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+        inset 0 5px #927b5e,
+        0 4px #594f43;
+    transform-origin: center bottom;
+    transition: transform 0.45s ease;
+}
+
+/* Lid center band */
+.chest-band {
+    position: absolute;
+    left: 32px;
+    top: 0;
+    width: 8px;
+    height: 27px;
+    background: #9c926d;
+    border: 0;
+}
+
+/* Small lid clasp */
+.chest-lock {
+    position: absolute;
+    left: 29px;
+    top: 13px;
+    width: 14px;
+    height: 8px;
+    background: #b5a47b;
+    border: 0;
+}
+
+/* Main body */
+.chest-base {
+    position: absolute;
+    left: 8px;
+    bottom: 5px;
+    width: 72px;
+    height: 35px;
+    background: #705b48;
+    border: 0;
+    box-shadow:
+        inset 0 5px #806b52,
+        0 5px #594f43;
+}
+
+/* Front center band */
+.chest-front-band {
+    position: absolute;
+    left: 32px;
+    top: -1px;
+    width: 8px;
+    height: 34px;
+    background: #9c926d;
+    border: 0;
+}
+
+/* Front lock */
+.chest-front-lock {
+    position: absolute;
+    z-index: 2;
+    left: 29px;
+    top: 10px;
+    width: 14px;
+    height: 15px;
+    background: #b5a47b;
+    border: 0;
+}
+
+.chest-front-lock::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    width: 3px;
+    height: 5px;
+    background: #665c48;
+}
+
+/* Opening animation */
+.treasure-chest.is-open .chest-lid {
+    transform: translateY(-9px) rotate(-16deg);
+}
+
+.treasure-message[hidden] {
+    display: none;
+}
+
+.treasure-message {
+    position: absolute;
+    z-index: 40;
+    left: 50%;
+    bottom: 82px;
+    transform: translateX(-50%);
+    width: min(88vw, 340px);
+}
+
+.treasure-message-card {
+    padding: 22px 20px;
+    text-align: center;
+    color: #52616a;
+    background: #f1ecdf;
+    border: 2px solid #829da2;
+    box-shadow: 4px 5px 0 rgba(25, 66, 91, 0.22);
+}
+
+.treasure-message-kicker {
+    display: block;
+    margin-bottom: 9px;
+    color: #8b9a91;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.treasure-message-card h3 {
+    margin-bottom: 10px;
+    font-family: 'Lora', serif;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.treasure-message-card p {
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.treasure-close {
+    padding: 9px 17px;
+    border-radius: 0;
+    background: #668a91;
+    color: #fff;
+    font-size: 12px;
+}
+
+.treasure-close:hover {
+    background: #496f85;
+}
+
+@media (max-width: 600px) {
+    .treasure-chest {
+        transform: scale(0.9);
+        transform-origin: bottom center;
+    }
+
+    .treasure-chest:hover {
+        transform: scale(0.9) translateY(-3px);
+    }
+
+    .treasure-message {
+        bottom: 76px;
+    }
+}
+
+
+/* Make the chest look interactive */
+.treasure-chest {
+    animation: chest-float 2.5s ease-in-out infinite;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.treasure-chest:hover {
+    filter: drop-shadow(5px 5px 0 rgba(35, 67, 75, 0.2))
+            drop-shadow(0 0 7px rgba(255, 231, 166, 0.7));
+}
+
+.treasure-chest:active {
+    transform: translateY(3px) scale(0.96);
+}
+
+@keyframes chest-float {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -4px;
+    }
+}
+
+/* Tap prompt */
+.treasure-area::after {
+    content: "TAP TO OPEN";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 12px;
+    color: #496f85;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    animation: prompt-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes prompt-pulse {
+    0%, 100% {
+        opacity: 0.55;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Hide prompt after opening */
+.treasure-area:has(.treasure-chest.is-open)::after {
+    opacity: 0;
+}

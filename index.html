@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dum Ahh</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .date-note-popup[hidden] {
+            display: none;
+        }
+
+        .date-note-popup {
+            position: absolute;
+            inset: 0;
+            z-index: 40;
+            display: grid;
+            place-items: center;
+            padding: 22px;
+            background: rgba(24, 65, 88, 0.34);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            animation: date-note-fade 0.55s ease;
+        }
+
+        .date-note-card {
+            width: min(100%, 520px);
+            max-height: 86%;
+            overflow-y: auto;
+            padding: 32px 30px;
+            background: #f7f2e8;
+            border: 3px solid #d7e8df;
+            outline: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 7px 8px 0 rgba(25, 66, 91, 0.25);
+            color: #596b66;
+            animation: date-note-rise 0.6s cubic-bezier(.2, 1.2, .4, 1);
+        }
+
+        .date-note-eyebrow {
+            display: block;
+            margin-bottom: 15px;
+            color: #91a69a;
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-align: center;
+        }
+
+        .date-note-card h2 {
+            margin: 0 0 22px;
+            color: #596f6b;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 23px;
+            font-weight: 500;
+            line-height: 1.45;
+            text-align: center;
+        }
+
+        .date-note-card p {
+            margin: 0 0 14px;
+            font-size: 13px;
+            line-height: 1.85;
+        }
+
+        .date-note-card p:last-of-type {
+            margin-top: 20px;
+            color: #81958b;
+            text-align: center;
+        }
+
+        .date-note-card button {
+            display: block;
+            margin: 22px auto 0;
+            padding: 12px 25px;
+            border: 0;
+            border-radius: 4px;
+            background: #668a91;
+            color: #fff;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+        }
+
+        .date-note-card button:hover {
+            background: #496f85;
+        }
+
+        @keyframes date-note-fade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes date-note-rise {
+            from { opacity: 0; transform: translateY(18px) scale(.94); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .date-note-popup {
+                padding: 16px;
+            }
+
+            .date-note-card {
+                padding: 25px 21px;
+                max-height: 88%;
+            }
+
+            .date-note-card h2 {
+                font-size: 21px;
+            }
+
+            .date-note-card p {
+                font-size: 12px;
+                line-height: 1.8;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Welcome section -->
+    <section class="welcome" id="welcome">
+        <main>
+            <h1>Something I Should Understand Sooner</h1>
+            <p>From your lil gay bf(?)</p>
+            <button id="beginButton">Read a letter</button>
+        </main>
+    </section>
+
+    <!-- Letter section -->
+    <section class="letter-section" id="letter">
+        <div class="letter-container">
+
+            <div class="letter-content">
+                <span class="eyebrow">A LETTER</span>
+                <h2>For you,</h2>
+
+                <p style="text-indent: 40px;">
+                    I'm writing this letter because I genuinely want to understand you better, and I also want to share some of my own thoughts about our relationship. After reflecting on our conversation, I realized how differently we were seeing things and how much we struggled to understand each other. I want to share the things I took away from our conversation, what I've realized, and how I understand things now. I know I might not get everything right, and there might still be things I haven't fully understood, but I genuinely want to communicate these things with you.
+                </p>
+
+                <pre class="letter-text">
+            Now, looking back at our conversation, I realized that you had already expressed what you wanted from me, yet I kept going back to the same questions. I can imagine how frustrating that must've been, having to repeat yourself when you had already explained what you were feeling and what you needed. I think I was too focused on avoiding wrong assumptions that I failed to recognize what you had already told me. Instead of taking the time to actually process what you were saying and think about what I could do, I kept asking you for more clarification. It must've felt like I wasn't really hearing you, and honestly, that's a skill issue on my part hahaha (pls find this funny). I shouldn't have needed every little thing explained to me before I could start making an effort. I should've been more observant of the things you shared with me and taken more initiative instead of waiting for you to ask.
+
+            Now, about that "romance novel" comment. I realize how wrong it was of me to use that word, especially when I wasn't even able to explain properly what I meant by it. I understand why it hurt you, especially if it made you feel like I was treating the things you opened up to me about as some unrealistic expectations. I can imagine how that might've made you feel like opening up to me was pointless, especially when I kept explaining what I meant instead of acknowledging how my words made you feel. Looking back, I was too busy trying to explain my intentions that I failed to consider how my words actually came across to you. And that was honestly inconsiderate of me.
+
+            I think I understand those expectations better now. You want to feel pursued, considered, listened to, and valued through my actions. Whether it's taking the initiative to plan dates, remembering the little things you tell me, or making an effort to reach out when things aren't okay, I realize that these aren't just things you want me to say, but things you actually want to experience while being with me. You want to feel that I'm making an effort because I want to, not just because you've asked me to. I know I won't always get things right, and I'm sure I'll still make mistakes along the way, but I want to be more consistent with my efforts and actually learn from those mistakes.
+
+            I also want to share some of the struggles I've had in our relationship because I don't want this letter to only be about my shortcomings. There were times when I genuinely didn't know how to approach you or what to do because I felt like the things I tried weren't reaching you the way I intended them to. I hope this letter reaches you the way I intend it to. I'm not writing this to make you feel guilty or to put the blame on you. I just want you to understand my side of things, too.
+
+            There were also times when you distanced yourself, and I interpreted that as you not wanting me anywhere near you. I noticed that sometimes you would remove things that reminded you of me, and honestly, that hurt too. I don't want to assume what those actions meant to you because I know you might've had your own reasons for doing so. I just want you to understand how I saw those moments and how they made me feel. I'm not saying this to invalidate how you felt or what you needed at those times.
+
+            There were also times when I held back from expressing myself because I was afraid that what I said might come across the wrong way or make things worse. Sometimes I even questioned whether I should say anything at all. But I don't want to keep doing that because I still want us to be able to talk about things honestly. I want us to reach a point where we can both express what we're feeling, even when it's something that's difficult to hear or understand.
+
+            Moving forward, I don't want these realizations to remain just words in this letter. I genuinely want to work on making you feel the things you've wanted to feel while being with me. I want you to feel pursued, considered, listened to, and valued, not just because you've told me that these are the things you want, but because I genuinely want to make you feel that way. I want to take more initiative, whether it's planning our dates, remembering the little details you share with me, or simply showing you through my actions that I'm thinking of you. More than anything, I want to be consistent with these efforts because I know that doing something once isn't enough to make you feel valued.
+
+            I also want to change how I approach disagreements. I want us to communicate better and actually make an effort to understand each other instead of letting misunderstandings pile up. I want to learn how to reach out to you properly, listen to what you're trying to tell me, and not let my fear of saying the wrong thing stop me from communicating. I also hope we can both work toward having that kind of environment for each other, where we can express how we feel without being afraid of being misunderstood.
+
+            I want you to know that I'm genuinely willing to change and put in the effort to reciprocate the love and effort you've been giving me. I want us to build a relationship that we both take seriously. Like you said, this isn't something to be treated as an impulse, and I don't want to approach it that way either. I know our relationship won't always be perfect, and there will still be times when things get difficult, but I genuinely hope we can work through those moments together. I don't expect everything to change overnight, but I hope we can both continue making an effort to understand each other and build the kind of relationship we want to have.
+
+            As you reach the end of this letter, I hope you can see that I've at least come to understand some of the things you've been trying to tell me, even if only a little. I also hope this clears up some of the misunderstandings between us and gives us a chance to finally have the conversation we've been struggling to have.
+
+            I want you to know that I'll try my best to understand you more intentionally. I don't want to simply remember the things you like, the things you dislike, or the things you expect from me just so I can say that I know you. I want to understand why those things matter to you, pay more attention to the little details, and learn how to be more considerate of you.
+
+            Lastly, I want to make it clear that I'm not writing this letter to ask for your forgiveness or to convince you to overlook the things I've done wrong. I just want to share what I've realized, the things I know I need to work on, my own perspective, and what I genuinely hope for us moving forward. Whatever your thoughts are after reading this, I'll respect them and the way you want things to go. I don't expect this letter to fix everything, but I hope it can at least be a step toward understanding each other better.
+                
+            <i>P.S. I know you hate this kind of letter. I hope this would be my first and last.</i>
+                </pre>
+            </div>
+
+
+<!-- Flowering vine -->
+<div class="plant" aria-hidden="true">
+    <svg viewBox="0 0 100 700" preserveAspectRatio="none">
+
+        <!-- Main vine -->
+        <path
+        class="plant-stem"
+        d="M50 0
+       C35 77 65 133 48 203
+       C30 273 65 329 48 399
+       C30 469 65 525 48 595
+       C42 630 50 665 50 686"
+/>
+
+       <!-- Pink buds growing along the vine -->
+<g class="plant-flower" data-flower-progress="0.04" transform="translate(35 42)">
+    <circle class="plant-bud" cx="-5" cy="0" r="4.9"/>
+    <circle class="plant-bud" cx="5" cy="-4" r="3.9"/>
+    <circle class="plant-bud" cx="0" cy="6" r="3.1"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.09" transform="translate(59 77)">
+    <circle class="plant-bud" cx="5" cy="0" r="4.5"/>
+    <circle class="plant-bud" cx="-4" cy="4" r="3.4"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.14" transform="translate(58 109)">
+    <circle class="plant-bud" cx="-5" cy="-2" r="4.8"/>
+    <circle class="plant-bud" cx="4" cy="4" r="3.5"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.19" transform="translate(42 143)">
+    <circle class="plant-bud" cx="5" cy="0" r="4.2"/>
+    <circle class="plant-bud" cx="-4" cy="4" r="3.1"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.24" transform="translate(42 175)">
+    <circle class="plant-bud" cx="-5" cy="-2" r="4.9"/>
+    <circle class="plant-bud" cx="5" cy="3" r="3.8"/>
+    <circle class="plant-bud" cx="0" cy="-7" r="2.8"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.29" transform="translate(61 210)">
+    <circle class="plant-bud" cx="5" cy="0" r="4.5"/>
+    <circle class="plant-bud" cx="-4" cy="4" r="3.2"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.34" transform="translate(62 244)">
+    <circle class="plant-bud" cx="-5" cy="-2" r="4.8"/>
+    <circle class="plant-bud" cx="4" cy="4" r="3.5"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.39" transform="translate(39 277)">
+    <circle class="plant-bud" cx="5" cy="0" r="4.3"/>
+    <circle class="plant-bud" cx="-4" cy="4" r="3.4"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.44" transform="translate(39 311)">
+    <circle class="plant-bud" cx="-5" cy="-2" r="4.9"/>
+    <circle class="plant-bud" cx="5" cy="3" r="3.8"/>
+    <circle class="plant-bud" cx="0" cy="-7" r="2.8"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.49" transform="translate(60 346)">
+    <circle class="plant-bud" cx="5" cy="0" r="4.5"/>
+    <circle class="plant-bud" cx="-4" cy="4" r="3.2"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.54" transform="translate(60 378)">
+    <circle class="plant-bud" cx="-5" cy="-2" r="4.8"/>
+    <circle class="plant-bud" cx="4" cy="4" r="3.5"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.59" transform="translate(40 412)">
+    <circle class="plant-bud" cx="5" cy="0" r="4.3"/>
+    <circle class="plant-bud" cx="-4" cy="4" r="3.4"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.64" transform="translate(40 445)">
+    <circle class="plant-bud" cx="-5" cy="-2" r="4.9"/>
+    <circle class="plant-bud" cx="5" cy="3" r="3.8"/>
+    <circle class="plant-bud" cx="0" cy="-7" r="2.8"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.69" transform="translate(60 479)">
+    <circle class="plant-bud" cx="5" cy="0" r="4.5"/>
+    <circle class="plant-bud" cx="-4" cy="4" r="3.2"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.74" transform="translate(60 512)">
+    <circle class="plant-bud" cx="-5" cy="-2" r="4.8"/>
+    <circle class="plant-bud" cx="4" cy="4" r="3.5"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.79" transform="translate(39 546)">
+    <circle class="plant-bud" cx="5" cy="0" r="4.3"/>
+    <circle class="plant-bud" cx="-4" cy="4" r="3.4"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.87" transform="translate(55 609)">
+    <circle class="plant-bud" cx="-5" cy="-2" r="4.9"/>
+    <circle class="plant-bud" cx="5" cy="3" r="3.8"/>
+    <circle class="plant-bud" cx="0" cy="-7" r="2.8"/>
+</g>
+
+<g class="plant-flower" data-flower-progress="0.95" transform="translate(49 672)">
+    <circle class="plant-bud" cx="5" cy="0" r="4.5"/>
+    <circle class="plant-bud" cx="-4" cy="4" r="3.2"/>
+</g>
+
+    </svg>
+</div>
+
+
+    </div>
+</section>
+
+<!-- Ocean hint -->
+        <div class="ocean-hint">
+            <span class="ocean-kicker">A LITTLE FURTHER</span>
+            <p>There is a little more waiting beneath the surface.</p>
+            <span class="scroll-mark" aria-hidden="true">⌄</span>
+        </div>
+
+<!-- Ocean section -->
+<section class="ocean-section" id="ocean" aria-label="A quiet underwater scene">
+
+    <div class="ocean-horizon" aria-hidden="true"></div>
+
+    <div class="ocean-scene">
+
+        <div class="water-glow" aria-hidden="true"></div>
+
+        <!-- Date note popup: appears first when the ocean is reached -->
+        <div class="date-note-popup" id="dateNotePopup" hidden
+            role="dialog" aria-modal="true" aria-labelledby="dateNoteTitle">
+            <article class="date-note-card">
+                <span class="date-note-eyebrow">BEFORE YOU CONTINUE</span>
+                <h2 id="dateNoteTitle">A little note before you continue</h2>
+
+                <p>
+                    I know that things between us aren't exactly okay right now, and I don't
+                    want to act like everything has already been settled.
+                </p>
+
+                <p>
+                    I made this little section to share some date ideas I'd love for us to
+                    experience together someday. These are simple dates that I can make
+                    happen with what I have right now. They might not be extravagant, but
+                    I'd still love to make meaningful memories with you through them.
+                </p>
+
+                <p>
+                    It doesn't mean these are all I ever want to offer you. As I become more
+                    financially capable, I'd love to experience more things with you, visit
+                    places we haven't been to, and create more memories together.
+                </p>
+
+                <p>
+                    For now, I just want to be thoughtful with what I have and make the most
+                    of the time we get to spend together.
+                </p>
+
+                <p>
+                    I also understand that now might not be the right time for those things.
+                    You can come back to these ideas whenever, or if, you feel ready. There's
+                    no rush, and I don't want you to feel pressured.
+                </p>
+
+                <p>
+                    I just wanted to put these ideas somewhere, so that if the time feels
+                    right, we have something to look forward to.
+                </p>
+
+                <p>Take your time. ♡</p>
+
+                <button id="continueToOcean" type="button">Continue</button>
+            </article>
+        </div>
+
+        <!-- Ocean introduction popup -->
+        <div class="ocean-intro" id="oceanIntro" hidden role="dialog" aria-modal="true" aria-labelledby="oceanIntroTitle">
+            <div class="intro-card">
+                <span class="intro-kicker">A LITTLE SOMETHING FOR YOU</span>
+
+                <h2 id="oceanIntroTitle">A little further beneath the surface...</h2>
+
+                <p>
+                    There are a few little ideas swimming around here.
+                    Tap one of the fish and see what's waiting for you.
+                </p>
+
+                <button id="exploreOcean" type="button">
+                    Let's explore
+                </button>
+            </div>
+        </div>
+
+
+
+        <!-- Swimming fish -->
+        <div class="fish-school">
+
+            <span class="ocean-fish fish-one"
+                role="button" tabindex="0"
+                aria-label="Explore date idea one"
+                data-title="Home movie date"
+                data-message="A cozy movie night at home, followed by some time to talk.">
+                <span class="fish-flip">><(((°></span>
+            </span>
+
+            <span class="ocean-fish fish-two"
+                role="button" tabindex="0"
+                aria-label="Explore date idea two"
+                data-title="Playlist date"
+                data-message="Let's make a playlist together, listen to it, and talk about the songs.">
+                <span class="fish-flip">><(((°></span>
+            </span>
+
+            <span class="ocean-fish fish-three"
+                role="button" tabindex="0"
+                aria-label="Explore date idea three"
+                data-title="Cafe + mini LEGO"
+                data-message="A cafe visit, a little mini LEGO build, and plenty of conversation.">
+                <span class="fish-flip">><(((°></span>
+            </span>
+
+            <span class="ocean-fish fish-four"
+                role="button" tabindex="0"
+                aria-label="Explore another date idea"
+                data-title="A little idea waiting"
+                data-message="There's still room for another idea. We can think of one together.">
+                <span class="fish-flip">><(((°></span>
+            </span>
+
+            <span class="ocean-fish fish-five"
+                role="button" tabindex="0"
+                aria-label="Explore one more idea"
+                data-title="Cinema"
+                data-message="Maybe we could have a little cinema date together next time.">
+                <span class="fish-flip">><(((°></span>
+            </span>
+
+        </div>
+
+        <!-- Fish dialogue -->
+        <div class="fish-dialogue" id="fishDialogue" hidden
+            role="dialog" aria-labelledby="dialogueTitle">
+
+            <div class="dialogue-box">
+                <span class="dialogue-label">A LITTLE DATE IDEA</span>
+
+                <h3 id="dialogueTitle">A little idea</h3>
+
+                <p id="dialogueMessage"></p>
+
+                <button id="closeDialogue" type="button">
+                    Back to the ocean
+                </button>
+            </div>
+        </div>
+
+        <!-- Bubbles -->
+        <div class="bubble bubble-one" aria-hidden="true"></div>
+        <div class="bubble bubble-two" aria-hidden="true"></div>
+        <div class="bubble bubble-three" aria-hidden="true"></div>
+        <div class="bubble bubble-four" aria-hidden="true"></div>
+        <div class="bubble bubble-five" aria-hidden="true"></div>
+
+        <!-- Left decorations -->
+        <div class="seaweed seaweed-left" aria-hidden="true">
+            <i></i><i></i><i></i>
+        </div>
+
+        <div class="coral coral-left" aria-hidden="true">
+            <i></i><i></i><i></i>
+        </div>
+
+        <div class="rock rock-left" aria-hidden="true"></div>
+
+        <!-- Right decorations -->
+        <div class="rock rock-right" aria-hidden="true"></div>
+
+        <div class="coral coral-right" aria-hidden="true">
+            <i></i><i></i><i></i>
+        </div>
+
+        <div class="seaweed seaweed-right" aria-hidden="true">
+            <i></i><i></i><i></i>
+        </div>
+
+        <!-- Treasure chest -->
+        <div class="treasure-area">
+            <button class="treasure-chest" id="treasureChest"
+                type="button" aria-label="Open the treasure chest"
+                aria-expanded="false" aria-controls="treasureMessage">
+                <span class="chest-lid">
+                    <span class="chest-band"></span>
+                    <span class="chest-lock"></span>
+                </span>
+                <span class="chest-base">
+                    <span class="chest-front-band"></span>
+                    <span class="chest-front-lock"></span>
+                </span>
+            </button>
+
+            <div class="treasure-message" id="treasureMessage" hidden
+                role="dialog" aria-labelledby="treasureMessageTitle">
+                <div class="treasure-message-card">
+                    <span class="treasure-message-kicker">A LITTLE NOTE</span>
+                    <h3 id="treasureMessageTitle">Something I've kept</h3>
+                    <p>
+                        I miss you. I miss the little moments we shared,
+                        and I regret the times my actions hurt you.
+                        I wish I had done better, and I'm sorry.
+                    </p>
+                    <button class="treasure-close" id="closeTreasure" type="button">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Ocean floor -->
+        <div class="ocean-floor" aria-hidden="true">
+            <span class="sand-pixel sand-one"></span>
+            <span class="sand-pixel sand-two"></span>
+            <span class="sand-pixel sand-three"></span>
+            <span class="sand-pixel sand-four"></span>
+            <span class="sand-pixel sand-five"></span>
+        </div>
+
+    </div>
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>
