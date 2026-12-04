@@ -153,8 +153,8 @@ h2 {
 
 .plant-stem {
     fill: none;
-    stroke: #647D58;
-    stroke-width: 9;
+    stroke: url(#vineShade);
+    stroke-width: 12;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 1;
@@ -166,16 +166,18 @@ h2 {
     transition: opacity 0.2s ease;
 }
 
-.petal {
-    fill: #DDA6A0;
+.plant-bud {
+    fill: url(#petalShade);
     stroke: #C98F89;
-    stroke-width: 0.35;
+    stroke-width: 0.5;
+    stroke-linejoin: round;
 }
 
-.flower-center {
+.plant-center {
     fill: #E8C77D;
+    stroke: #D3AC61;
+    stroke-width: 0.5;
 }
-
 
 @keyframes vine-grow {
     to {
@@ -322,6 +324,92 @@ h2 {
 @keyframes bubble-drift {
     0%, 100% { translate: 0 0; opacity: 0.45; }
     50% { translate: 5px -13px; opacity: 0.9; }
+}
+
+.ocean-bubbles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ocean-bubbles span {
+    position: absolute;
+    bottom: -30px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(235, 250, 255, 0.55);
+    border-radius: 50%;
+    background: rgba(235, 250, 255, 0.08);
+    animation: bubble-rise 9s linear infinite;
+}
+
+.ocean-bubbles span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.ocean-bubbles span:nth-child(2) {
+    left: 25%;
+    width: 7px;
+    height: 7px;
+    animation-delay: 3s;
+}
+
+.ocean-bubbles span:nth-child(3) {
+    left: 42%;
+    animation-delay: 5s;
+}
+
+.ocean-bubbles span:nth-child(4) {
+    left: 58%;
+    width: 9px;
+    height: 9px;
+    animation-delay: 1s;
+}
+
+.ocean-bubbles span:nth-child(5) {
+    left: 72%;
+    animation-delay: 6s;
+}
+
+.ocean-bubbles span:nth-child(6) {
+    left: 88%;
+    width: 7px;
+    height: 7px;
+    animation-delay: 2s;
+}
+
+.ocean-bubbles span:nth-child(7) {
+    left: 35%;
+    width: 5px;
+    height: 5px;
+    animation-delay: 7s;
+}
+
+.ocean-bubbles span:nth-child(8) {
+    left: 80%;
+    width: 14px;
+    height: 14px;
+    animation-delay: 4s;
+}
+
+@keyframes bubble-rise {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateY(-50vh) translateX(15px);
+    }
+    100% {
+        transform: translateY(-110vh) translateX(-12px);
+        opacity: 0;
+    }
 }
 
 /* Sandy floor */
@@ -864,16 +952,6 @@ h2 {
     border-radius: 0;
 }
 
-.plant-bud {
-    fill: #e9a5bd !important;
-    stroke: #d989a8;
-    stroke-width: 0.8;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-
-
 /* Pixel-art treasure chest */
 .treasure-area {
     position: absolute;
@@ -1119,4 +1197,45 @@ h2 {
 /* Hide prompt after opening */
 .treasure-area:has(.treasure-chest.is-open)::after {
     opacity: 0;
+}
+
+/* Desktop-only screen */
+#desktop-warning {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    body > *:not(#desktop-warning) {
+        display: none !important;
+    }
+
+    #desktop-warning {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 25px;
+        background: #F6F2EA;
+        color: #554b40;
+        text-align: center;
+    }
+
+    .warning-card {
+        max-width: 340px;
+    }
+
+    .warning-card h2 {
+        font-family: 'Lora', serif;
+        font-size: 25px;
+        font-weight: 500;
+        margin-bottom: 15px;
+    }
+
+    .warning-card p {
+        font-family: 'Nunito Sans', sans-serif;
+        font-size: 14px;
+        line-height: 1.9;
+    }
 }

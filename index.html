@@ -118,6 +118,16 @@
 
 </head>
 <body>
+            <div id="desktop-warning">
+            <div class="warning-card">
+                <h2>A little note</h2>
+                <p>
+                    This is better to open on a
+                    desktop or laptop. Please open it there
+                    when you can.
+                </p>
+            </div>
+            </div>
 
     <!-- Welcome section -->
     <section class="welcome" id="welcome">
@@ -183,101 +193,107 @@
        C30 469 65 525 48 595
        C42 630 50 665 50 686"
 />
+<!-- Pink blossoms growing along the vine -->
 
-       <!-- Pink buds growing along the vine -->
-<g class="plant-flower" data-flower-progress="0.04" transform="translate(35 42)">
-    <circle class="plant-bud" cx="-5" cy="0" r="4.9"/>
-    <circle class="plant-bud" cx="5" cy="-4" r="3.9"/>
-    <circle class="plant-bud" cx="0" cy="6" r="3.1"/>
+<defs>
+
+    <radialGradient id="petalShade" cx="35%" cy="30%" r="75%">
+    <stop offset="0%" stop-color="#F3C5BC"/>
+    <stop offset="65%" stop-color="#DDA6A0"/>
+    <stop offset="100%" stop-color="#CC918C"/>
+    </radialGradient>
+
+    <linearGradient id="vineShade" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#526D49"/>
+    <stop offset="45%" stop-color="#82966D"/>
+    <stop offset="100%" stop-color="#647D58"/>
+    </linearGradient>
+
+    <g id="blossom" transform="scale(3, 1)">
+        <!-- Five rounded petals -->
+        <ellipse class="plant-bud" cx="0" cy="-5" rx="5.5" ry="5.5"/>
+        <ellipse class="plant-bud" cx="5" cy="-1" rx="5.5" ry="5.5" transform="rotate(65 5 -1)"/>
+        <ellipse class="plant-bud" cx="3" cy="5" rx="5.5" ry="5.5" transform="rotate(135 3 5)"/>
+        <ellipse class="plant-bud" cx="-3" cy="5" rx="5.5" ry="5.5" transform="rotate(225 -3 5)"/>
+        <ellipse class="plant-bud" cx="-5" cy="-1" rx="5.5" ry="5.5" transform="rotate(295 -5 -1)"/>
+
+        
+
+        <!-- Center -->
+        <circle class="plant-center" cx="0" cy="0" r="2.2"/>
+    </g>
+</defs>
+
+<g class="plant-flower" data-flower-progress="0.04" transform="translate(35 42) scale(1.15)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.09" transform="translate(59 77)">
-    <circle class="plant-bud" cx="5" cy="0" r="4.5"/>
-    <circle class="plant-bud" cx="-4" cy="4" r="3.4"/>
+<g class="plant-flower" data-flower-progress="0.09" transform="translate(59 77) scale(0.95)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.14" transform="translate(58 109)">
-    <circle class="plant-bud" cx="-5" cy="-2" r="4.8"/>
-    <circle class="plant-bud" cx="4" cy="4" r="3.5"/>
+<g class="plant-flower" data-flower-progress="0.14" transform="translate(58 109) scale(1.1)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.19" transform="translate(42 143)">
-    <circle class="plant-bud" cx="5" cy="0" r="4.2"/>
-    <circle class="plant-bud" cx="-4" cy="4" r="3.1"/>
+<g class="plant-flower" data-flower-progress="0.19" transform="translate(42 143) scale(0.9)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.24" transform="translate(42 175)">
-    <circle class="plant-bud" cx="-5" cy="-2" r="4.9"/>
-    <circle class="plant-bud" cx="5" cy="3" r="3.8"/>
-    <circle class="plant-bud" cx="0" cy="-7" r="2.8"/>
+<g class="plant-flower" data-flower-progress="0.24" transform="translate(42 175) scale(1.15)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.29" transform="translate(61 210)">
-    <circle class="plant-bud" cx="5" cy="0" r="4.5"/>
-    <circle class="plant-bud" cx="-4" cy="4" r="3.2"/>
+<g class="plant-flower" data-flower-progress="0.29" transform="translate(61 210) scale(0.95)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.34" transform="translate(62 244)">
-    <circle class="plant-bud" cx="-5" cy="-2" r="4.8"/>
-    <circle class="plant-bud" cx="4" cy="4" r="3.5"/>
+<g class="plant-flower" data-flower-progress="0.34" transform="translate(62 244) scale(1.1)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.39" transform="translate(39 277)">
-    <circle class="plant-bud" cx="5" cy="0" r="4.3"/>
-    <circle class="plant-bud" cx="-4" cy="4" r="3.4"/>
+<g class="plant-flower" data-flower-progress="0.39" transform="translate(39 277) scale(0.95)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.44" transform="translate(39 311)">
-    <circle class="plant-bud" cx="-5" cy="-2" r="4.9"/>
-    <circle class="plant-bud" cx="5" cy="3" r="3.8"/>
-    <circle class="plant-bud" cx="0" cy="-7" r="2.8"/>
+<g class="plant-flower" data-flower-progress="0.44" transform="translate(39 311) scale(1.15)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.49" transform="translate(60 346)">
-    <circle class="plant-bud" cx="5" cy="0" r="4.5"/>
-    <circle class="plant-bud" cx="-4" cy="4" r="3.2"/>
+<g class="plant-flower" data-flower-progress="0.49" transform="translate(60 346) scale(0.95)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.54" transform="translate(60 378)">
-    <circle class="plant-bud" cx="-5" cy="-2" r="4.8"/>
-    <circle class="plant-bud" cx="4" cy="4" r="3.5"/>
+<g class="plant-flower" data-flower-progress="0.54" transform="translate(60 378) scale(1.1)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.59" transform="translate(40 412)">
-    <circle class="plant-bud" cx="5" cy="0" r="4.3"/>
-    <circle class="plant-bud" cx="-4" cy="4" r="3.4"/>
+<g class="plant-flower" data-flower-progress="0.59" transform="translate(40 412) scale(0.95)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.64" transform="translate(40 445)">
-    <circle class="plant-bud" cx="-5" cy="-2" r="4.9"/>
-    <circle class="plant-bud" cx="5" cy="3" r="3.8"/>
-    <circle class="plant-bud" cx="0" cy="-7" r="2.8"/>
+<g class="plant-flower" data-flower-progress="0.64" transform="translate(40 445) scale(1.15)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.69" transform="translate(60 479)">
-    <circle class="plant-bud" cx="5" cy="0" r="4.5"/>
-    <circle class="plant-bud" cx="-4" cy="4" r="3.2"/>
+<g class="plant-flower" data-flower-progress="0.69" transform="translate(60 479) scale(0.95)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.74" transform="translate(60 512)">
-    <circle class="plant-bud" cx="-5" cy="-2" r="4.8"/>
-    <circle class="plant-bud" cx="4" cy="4" r="3.5"/>
+<g class="plant-flower" data-flower-progress="0.74" transform="translate(60 512) scale(1.1)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.79" transform="translate(39 546)">
-    <circle class="plant-bud" cx="5" cy="0" r="4.3"/>
-    <circle class="plant-bud" cx="-4" cy="4" r="3.4"/>
+<g class="plant-flower" data-flower-progress="0.79" transform="translate(39 546) scale(0.95)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.87" transform="translate(55 609)">
-    <circle class="plant-bud" cx="-5" cy="-2" r="4.9"/>
-    <circle class="plant-bud" cx="5" cy="3" r="3.8"/>
-    <circle class="plant-bud" cx="0" cy="-7" r="2.8"/>
+<g class="plant-flower" data-flower-progress="0.87" transform="translate(55 609) scale(1.15)">
+    <use href="#blossom"/>
 </g>
 
-<g class="plant-flower" data-flower-progress="0.95" transform="translate(49 672)">
-    <circle class="plant-bud" cx="5" cy="0" r="4.5"/>
-    <circle class="plant-bud" cx="-4" cy="4" r="3.2"/>
+<g class="plant-flower" data-flower-progress="0.95" transform="translate(49 672) scale(0.95)">
+    <use href="#blossom"/>
 </g>
 
     </svg>
@@ -300,6 +316,16 @@
     <div class="ocean-horizon" aria-hidden="true"></div>
 
     <div class="ocean-scene">
+        <div class="ocean-bubbles" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
 
         <div class="water-glow" aria-hidden="true"></div>
 
@@ -344,7 +370,7 @@
                     right, we have something to look forward to.
                 </p>
 
-                <p>Take your time. ♡</p>
+                <p>Take your time.</p>
 
                 <button id="continueToOcean" type="button">Continue</button>
             </article>
@@ -377,7 +403,7 @@
                 role="button" tabindex="0"
                 aria-label="Explore date idea one"
                 data-title="Home movie date"
-                data-message="A cozy movie night at home, followed by some time to talk.">
+                data-message="A cozy movie at home, followed by some time to talk.">
                 <span class="fish-flip">><(((°></span>
             </span>
 
